@@ -70,6 +70,20 @@ export class Documentos {
     return respuesta.datos;
   }
 
+  /** Recupera el estado y el CDC de una emisión por `Idempotency-Key`, incluso vencida la ventana de 7 días. */
+  async consultarPorIdempotencia(
+    clave: string,
+    opciones: OpcionesSolicitud = {},
+  ): Promise<DocumentoElectronicoStatusDto> {
+    const respuesta = await this.http.solicitar<DocumentoElectronicoStatusDto>({
+      metodo: 'GET',
+      ruta: `${RUTA}/por-idempotencia`,
+      query: { clave },
+      signal: opciones.signal,
+    });
+    return respuesta.datos;
+  }
+
   /** Descarga el PDF del KuDE y espera mientras Sifende lo prepara, como mucho `esperarMs` en total. */
   async descargarKude(cdc: string, opciones: OpcionesKude = {}): Promise<Uint8Array> {
     const esperarMs = opciones.esperarMs ?? 180_000;
