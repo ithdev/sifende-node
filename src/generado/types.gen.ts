@@ -4,6 +4,319 @@ export type ClientOptions = {
     baseUrl: 'https://api.sifende.com.py' | (string & {});
 };
 
+export type SaveWebhookEndpointRequest = {
+    url: string;
+    eventos: Array<'documento.aprobado' | 'documento.rechazado' | 'documento.cancelado' | 'lote.procesado'>;
+    activo?: boolean;
+    ambiente: 'DEV' | 'PROD' | 'SANDBOX';
+};
+
+export type ApiResponseWebhookEndpointDto = {
+    data?: WebhookEndpointDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type WebhookEndpointDto = {
+    id: number;
+    url: string;
+    ambiente: 'DEV' | 'PROD' | 'SANDBOX';
+    eventos: Array<string>;
+    activo: boolean;
+    fechaCreacion: string;
+    fechaEdicion: string;
+    fechaRotacionSecreto: string;
+};
+
+export type FormularioF1 = {
+    titularNombre?: string;
+    titularDocumento?: string;
+    titularCelular?: string;
+    titularEmail?: string;
+    titularDireccion?: string;
+    sistemaOperativo?: 'WINDOWS' | 'MACOS' | 'LINUX' | 'OTRO';
+    sistemaOperativoOtro?: string;
+    organizacionNombre?: string;
+    organizacionRuc?: string;
+    unidadOrganizativa?: string;
+    cargo?: string;
+    contactoNombre?: string;
+    contactoCelular?: string;
+    contactoTelefono?: string;
+    contactoEmail?: string;
+    contactoDireccion?: string;
+};
+
+export type GuardarSolicitudRequest = {
+    prestador: 'SOSDOCS' | 'CODE100';
+    tipoSolicitante: 'UNIPERSONAL' | 'SA' | 'SRL' | 'EAS' | 'ASOCIACION' | 'COOPERATIVA' | 'COMISION_VECINAL';
+    formulario: FormularioF1;
+};
+
+export type ApiResponseSolicitudCertificadoDto = {
+    data?: SolicitudCertificadoDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type DocumentoSolicitudDto = {
+    id?: number;
+    tipo?: 'CEDULA_IDENTIDAD' | 'CONSTANCIA_RUC' | 'CEDULA_TRIBUTARIA' | 'CERTIFICADO_CUMPLIMIENTO' | 'ESCRITURA_CONSTITUCION' | 'ACTA_ASAMBLEA' | 'CONSTANCIA_ABOGACIA' | 'BENEFICIARIOS_FINALES' | 'ESTRUCTURA_JURIDICA' | 'REPRESENTACION_LEGAL' | 'NOTA_AUTORIZACION' | 'CEDULAS_AUTORIDADES' | 'NOTA_DESIGNACION_FIRMANTE' | 'FORMULARIO_F1';
+    nombreArchivo?: string;
+    contentType?: string;
+    tamano?: number;
+    origen?: 'USUARIO' | 'MARANGATU' | 'FIRMA';
+    estado?: 'CARGADO' | 'APROBADO' | 'OBSERVADO';
+    observacion?: string;
+    fechaCreacion?: string;
+};
+
+export type FirmaDto = {
+    estado?: 'SIN_ENVIAR' | 'PENDIENTE' | 'VENCIDA' | 'FIRMADA';
+    email?: string;
+    expiraEn?: string;
+    fecha?: string;
+};
+
+export type PrestadorDto = {
+    codigo?: 'SOSDOCS' | 'CODE100';
+    nombre?: string;
+    razonSocial?: string;
+    sitio?: string;
+    precio?: number;
+    validezMeses?: number;
+    habilitado?: boolean;
+};
+
+export type RequisitoDto = {
+    tipo?: 'CEDULA_IDENTIDAD' | 'CONSTANCIA_RUC' | 'CEDULA_TRIBUTARIA' | 'CERTIFICADO_CUMPLIMIENTO' | 'ESCRITURA_CONSTITUCION' | 'ACTA_ASAMBLEA' | 'CONSTANCIA_ABOGACIA' | 'BENEFICIARIOS_FINALES' | 'ESTRUCTURA_JURIDICA' | 'REPRESENTACION_LEGAL' | 'NOTA_AUTORIZACION' | 'CEDULAS_AUTORIDADES' | 'NOTA_DESIGNACION_FIRMANTE' | 'FORMULARIO_F1';
+    nombre?: string;
+    ayuda?: string;
+    obligatorio?: boolean;
+    disponibleEnMarangatu?: boolean;
+    admiteVarios?: boolean;
+    cumplido?: boolean;
+    documentos?: Array<DocumentoSolicitudDto>;
+};
+
+export type SolicitudCertificadoDto = {
+    id?: number;
+    contribuyenteId?: number;
+    ruc?: string;
+    razonSocial?: string;
+    prestador?: PrestadorDto;
+    tipoSolicitante?: 'UNIPERSONAL' | 'SA' | 'SRL' | 'EAS' | 'ASOCIACION' | 'COOPERATIVA' | 'COMISION_VECINAL';
+    estado?: 'BORRADOR' | 'EN_REVISION' | 'OBSERVADA' | 'ENVIADA_PRESTADOR' | 'EMITIDA' | 'COMPLETADA' | 'CANCELADA';
+    origen?: 'PORTAL_SOCIOS' | 'BACKOFFICE';
+    formulario?: FormularioF1;
+    requisitos?: Array<RequisitoDto>;
+    faltantes?: Array<string>;
+    firma?: FirmaDto;
+    observacion?: string;
+    referenciaPrestador?: string;
+    fechaCreacion?: string;
+    fechaEnvio?: string;
+    fechaEnvioPrestador?: string;
+    fechaEmision?: string;
+    fechaCierre?: string;
+    fechaEdicion?: string;
+    enlaceExpiraEn?: string;
+};
+
+export type CambiarPlanClientePortalRequest = {
+    planId: number;
+    versionEsperada: number;
+};
+
+export type Actual = {
+    codigo?: string;
+    nombre?: string;
+    delIntegrador?: boolean;
+    documentosIncluidos?: number;
+    precioMensualPyg?: number;
+    vigenteDesde?: string;
+};
+
+export type ApiResponsePlanClientePortalDto = {
+    data?: PlanClientePortalDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type Pagador = {
+    actual?: 'INTEGRADOR' | 'CLIENTE';
+    programado?: 'INTEGRADOR' | 'CLIENTE';
+    desde?: string;
+};
+
+export type PlanClientePortalDto = {
+    actual?: Actual;
+    programado?: Programado;
+    pagador?: Pagador;
+};
+
+export type Programado = {
+    codigo?: string;
+    nombre?: string;
+    fechaEfectiva?: string;
+};
+
+export type UpdateContribuyentePersonalizacionRequest = {
+    sitioWeb?: string;
+    facebookUrl?: string;
+    instagramUrl?: string;
+    twitterUrl?: string;
+    linkedinUrl?: string;
+    tiktokUrl?: string;
+    youtubeUrl?: string;
+    whatsapp?: string;
+    telefonoContacto?: string;
+    emailContacto?: string;
+    direccionContacto?: string;
+    nombreComercial?: string;
+    slug?: string;
+    colorPrimario?: string;
+    colorSecundario?: string;
+    mensajePie?: string;
+    mostrarLogoKude?: boolean;
+    mostrarLogoEmail?: boolean;
+    mostrarRedesEmail?: boolean;
+    mostrarMarcaSifendeEmail?: boolean;
+};
+
+export type ApiResponseContribuyentePersonalizacionDto = {
+    data?: ContribuyentePersonalizacionDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ContribuyentePersonalizacionDto = {
+    contribuyenteId?: number;
+    tieneLogo?: boolean;
+    logoUrl?: string;
+    logoNombreArchivo?: string;
+    sitioWeb?: string;
+    facebookUrl?: string;
+    instagramUrl?: string;
+    twitterUrl?: string;
+    linkedinUrl?: string;
+    tiktokUrl?: string;
+    youtubeUrl?: string;
+    whatsapp?: string;
+    telefonoContacto?: string;
+    emailContacto?: string;
+    direccionContacto?: string;
+    nombreComercial?: string;
+    slug?: string;
+    colorPrimario?: string;
+    colorSecundario?: string;
+    mensajePie?: string;
+    mostrarLogoKude?: boolean;
+    mostrarLogoEmail?: boolean;
+    mostrarRedesEmail?: boolean;
+    mostrarMarcaSifendeEmail?: boolean;
+    fechaEdicion?: string;
+};
+
+export type UpdatePersonalizacionCuentaRequest = {
+    slug?: string;
+    mostrarMarcaSifendeEmail?: boolean;
+};
+
+export type CambiarPagadorClientePortalRequest = {
+    pagador: 'INTEGRADOR' | 'CLIENTE';
+};
+
+export type UpdateEstablecimientoRequest = {
+    nombreSucursal?: string;
+    nombreFantasia?: string;
+    estaActivo: boolean;
+};
+
+export type ApiResponseEstablecimientoDto = {
+    data?: EstablecimientoDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type EstablecimientoDto = {
+    establecimientoId?: number;
+    contribuyenteId?: number;
+    numeroEstablecimiento?: number;
+    nombreSucursal?: string;
+    nombreFantasia?: string;
+    perfilMarcaId?: number;
+    puntoExpedicionPredeterminado?: number;
+    estaActivo?: boolean;
+    puntosExpedicion?: Array<PuntoExpedicionDto>;
+    fechaCreacion?: string;
+    fechaEdicion?: string;
+};
+
+export type PuntoExpedicionDto = {
+    puntoExpedicionId?: number;
+    establecimientoId?: number;
+    puntoExpedicion?: number;
+    estaActivo?: boolean;
+    perfilMarcaId?: number;
+    fechaCreacion?: string;
+    fechaEdicion?: string;
+};
+
+export type UpdatePuntoExpedicionRequest = {
+    estaActivo: boolean;
+};
+
+export type ApiResponsePuntoExpedicionDto = {
+    data?: PuntoExpedicionDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type TimbradoProduccionRequest = {
+    numeroTimbrado: number;
+    fechaInicio: string;
+};
+
+export type ApiResponseTimbradoDto = {
+    data?: TimbradoDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type TimbradoDto = {
+    timbradoId?: number;
+    contribuyenteId?: number;
+    numeroTimbrado?: number;
+    ambiente?: string;
+    gestionadoPorSistema?: boolean;
+    fechaInicio?: string;
+    fechaCreacion?: string;
+    fechaEdicion?: string;
+};
+
+export type CscProduccionRequest = {
+    idCsc: string;
+    csc: string;
+};
+
+export type ApiResponseCscDto = {
+    data?: CscDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type CscDto = {
+    contribuyenteCscId?: number;
+    contribuyenteId?: number;
+    ambiente?: string;
+    idCsc?: string;
+    cscMasked?: string;
+    gestionadoPorSistema?: boolean;
+    fechaCreacion?: string;
+    fechaEdicion?: string;
+};
+
 export type ActualizarWebhookIntegracionRequest = {
     /**
      * URL HTTPS pública que recibe los eventos. No se siguen redirects.
@@ -19,15 +332,434 @@ export type ActualizarWebhookIntegracionRequest = {
     activo: boolean;
 };
 
-export type WebhookEndpointDto = {
-    id: number;
-    url: string;
+export type AltaClienteIntegradorRequest = {
+    ruc: string;
+    dv: string;
+    razonSocial: string;
+    nombreFantasia?: string;
+    tipoContribuyente: string;
+    email: string;
+    telefono: string;
+    estadoRuc?: string;
+    esFacturadorElectronico?: boolean;
+    direccion?: CreateContribuyenteDireccionRequest;
+    actividadesEconomicasCodigos?: Array<string>;
+    correoTitular?: string;
+};
+
+export type CreateContribuyenteDireccionRequest = {
+    departamentoId: number;
+    distritoId: number;
+    ciudadId: number;
+    direccion: string;
+    numeroCasa: number;
+    complementoDir1?: string;
+    complementoDir2?: string;
+};
+
+export type AccesoTitularDto = {
+    resultado?: 'CUENTA_CREADA' | 'CUENTA_EXISTENTE' | 'INVITACION';
+    contrasenaGenerada?: string;
+};
+
+export type AltaPortalDto = {
+    contribuyenteId?: number;
+    correoTitular?: string;
+    estado?: 'PENDIENTE' | 'ACEPTADA';
+    venceEn?: string;
+    vencida?: boolean;
+    creadaPor?: CreadaPor;
+    aceptadaEn?: string;
+    fechaCreacion?: string;
+};
+
+export type ApiResponseClienteCreadoPortalDto = {
+    data?: ClienteCreadoPortalDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ClienteCreadoPortalDto = {
+    contribuyenteId?: number;
+    ruc?: string;
+    dv?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    nivel?: 'DIRECTO' | 'RED';
+    estudio?: Estudio;
+    origen?: 'HEREDADA' | 'PORTAL' | 'BACKOFFICE' | 'MIGRACION';
+    fechaAlta?: string;
+    vigenteDesde?: string;
+    estadoAlta?: 'PENDIENTE_TITULAR' | 'ACTIVO';
+    plan?: Plan;
+    estadoPago?: 'AL_DIA' | 'PENDIENTE' | 'SIN_COBROS';
+    pagos?: Array<PagoPeriodo>;
+    enlaceSifende?: string;
+    altaPortal?: AltaPortalDto;
+    accesoTitular?: AccesoTitularDto;
+};
+
+export type ClientePortalDto = {
+    contribuyenteId?: number;
+    ruc?: string;
+    dv?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    nivel?: 'DIRECTO' | 'RED';
+    estudio?: Estudio;
+    origen?: 'HEREDADA' | 'PORTAL' | 'BACKOFFICE' | 'MIGRACION';
+    fechaAlta?: string;
+    vigenteDesde?: string;
+    estadoAlta?: 'PENDIENTE_TITULAR' | 'ACTIVO';
+    plan?: Plan;
+    estadoPago?: 'AL_DIA' | 'PENDIENTE' | 'SIN_COBROS';
+};
+
+export type CreadaPor = {
+    socioUsuarioId?: number;
+    nombre?: string;
+    correo?: string;
+};
+
+export type Estudio = {
+    socioId?: number;
+    nombre?: string;
+};
+
+export type PagoPeriodo = {
+    periodoInicio?: string;
+    periodoFin?: string;
+    estado?: 'PENDIENTE' | 'PAGADO' | 'ANULADO' | 'REVERTIDO';
+};
+
+export type Plan = {
+    codigo?: string;
+    nombre?: string;
+};
+
+export type ApiResponseWebhookSecretResponse = {
+    data?: WebhookSecretResponse;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type WebhookSecretResponse = {
+    endpoint: WebhookEndpointDto;
+    /**
+     * Secreto de firma. Sólo se devuelve al crear el webhook y al rotar el secreto.
+     */
+    secreto: string;
+};
+
+export type InvitarTitularRequest = {
+    correoTitular: string;
+};
+
+export type ApiResponseAltaPortalDto = {
+    data?: AltaPortalDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type CrearSolicitudRequest = {
+    prestador: 'SOSDOCS' | 'CODE100';
+    tipoSolicitante: 'UNIPERSONAL' | 'SA' | 'SRL' | 'EAS' | 'ASOCIACION' | 'COOPERATIVA' | 'COMISION_VECINAL';
+};
+
+export type EnvioFirmaRequest = {
+    email?: string;
+};
+
+export type ApiResponseEnvioFirmaDto = {
+    data?: EnvioFirmaDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type EnvioFirmaDto = {
+    solicitud?: SolicitudCertificadoDto;
+    enlace?: string;
+};
+
+export type AdjuntarDocumentoSolicitudIntegradorForm = {
+    /**
+     * Tipo de documento
+     */
+    tipo: 'CEDULA_IDENTIDAD' | 'CONSTANCIA_RUC' | 'CEDULA_TRIBUTARIA' | 'CERTIFICADO_CUMPLIMIENTO' | 'ESCRITURA_CONSTITUCION' | 'ACTA_ASAMBLEA' | 'CONSTANCIA_ABOGACIA' | 'BENEFICIARIOS_FINALES' | 'ESTRUCTURA_JURIDICA' | 'REPRESENTACION_LEGAL' | 'NOTA_AUTORIZACION' | 'CEDULAS_AUTORIDADES' | 'NOTA_DESIGNACION_FIRMANTE' | 'FORMULARIO_F1';
+    /**
+     * Archivo del documento
+     */
+    archivo: Blob | File;
+};
+
+export type ImportacionMarangatuRequest = {
+    usuario: string;
+    clave: string;
+    tipos: Array<'CEDULA_IDENTIDAD' | 'CONSTANCIA_RUC' | 'CEDULA_TRIBUTARIA' | 'CERTIFICADO_CUMPLIMIENTO' | 'ESCRITURA_CONSTITUCION' | 'ACTA_ASAMBLEA' | 'CONSTANCIA_ABOGACIA' | 'BENEFICIARIOS_FINALES' | 'ESTRUCTURA_JURIDICA' | 'REPRESENTACION_LEGAL' | 'NOTA_AUTORIZACION' | 'CEDULAS_AUTORIDADES' | 'NOTA_DESIGNACION_FIRMANTE' | 'FORMULARIO_F1'>;
+};
+
+export type ApiResponseImportacionMarangatuDto = {
+    data?: ImportacionMarangatuDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ImportacionMarangatuDto = {
+    solicitud?: SolicitudCertificadoDto;
+    resultados?: Array<Resultado>;
+};
+
+export type Resultado = {
+    tipo?: 'CEDULA_IDENTIDAD' | 'CONSTANCIA_RUC' | 'CEDULA_TRIBUTARIA' | 'CERTIFICADO_CUMPLIMIENTO' | 'ESCRITURA_CONSTITUCION' | 'ACTA_ASAMBLEA' | 'CONSTANCIA_ABOGACIA' | 'BENEFICIARIOS_FINALES' | 'ESTRUCTURA_JURIDICA' | 'REPRESENTACION_LEGAL' | 'NOTA_AUTORIZACION' | 'CEDULAS_AUTORIDADES' | 'NOTA_DESIGNACION_FIRMANTE' | 'FORMULARIO_F1';
+    importado?: boolean;
+    motivo?: string;
+};
+
+export type CreateEstablecimientoRequest = {
+    numeroEstablecimiento: number;
+    nombreSucursal?: string;
+    nombreFantasia?: string;
+    puntosExpedicion?: Array<number>;
+};
+
+export type CreatePuntoExpedicionRequest = {
+    puntoExpedicion: number;
+};
+
+export type PasoProduccionRequest = {
+    rucConfirmacion: string;
+    numeroTimbrado?: number;
+    fechaInicioTimbrado?: string;
+    idCsc?: string;
+    csc?: string;
+};
+
+export type ApiResponsePasoProduccionResponseDto = {
+    data?: PasoProduccionResponseDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ContribuyenteActividadEconomicaDto = {
+    contribuyenteActividadId?: number;
+    codigo?: string;
+    descripcion?: string;
+    nivel?: number;
+    sector?: string;
+    padreCodigo?: string;
+};
+
+export type ContribuyenteDto = {
+    contribuyenteId?: number;
+    ruc?: string;
+    dv?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    redondeoEfectivo?: boolean;
+    tipoContribuyente?: string;
+    email?: string;
+    telefono?: string;
+    direccion?: ContribuyenteDireccionDto;
+    actividadesEconomicas?: Array<ContribuyenteActividadEconomicaDto>;
+    estadoRuc?: string;
+    esFacturadorElectronico?: boolean;
+    tieneCertificado?: boolean;
+    tieneTimbrado?: boolean;
+    fechaCreacion?: string;
+    fechaEdicion?: string;
+    ambiente?: string;
+    fechaPasoProduccion?: string;
+    usuarioPasoProduccionId?: number;
+    tipoRegimen?: 'REGIMEN_TURISMO' | 'IMPORTADOR' | 'EXPORTADOR' | 'MAQUILA' | 'LEY_60_90' | 'REGIMEN_PEQUENO_PRODUCTOR' | 'REGIMEN_MEDIANO_PRODUCTOR' | 'REGIMEN_CONTABLE';
+    responsableGeneracion?: ResponsableGeneracionDto;
+    esPropietario?: boolean;
+};
+
+export type ContribuyenteDireccionDto = {
+    contribuyenteId?: number;
+    departamentoId?: number;
+    departamentoCodigo?: number;
+    departamentoNombre?: string;
+    distritoId?: number;
+    distritoCodigo?: number;
+    distritoNombre?: string;
+    ciudadId?: number;
+    ciudadCodigo?: number;
+    ciudadNombre?: string;
+    direccion?: string;
+    numeroCasa?: number;
+    complementoDir1?: string;
+    complementoDir2?: string;
+};
+
+export type PasoProduccionResponseDto = {
+    contribuyente?: ContribuyenteDto;
+    checks?: Array<PreflightCheckDto>;
+};
+
+export type PreflightCheckDto = {
+    id?: string;
+    label?: string;
+    estado?: 'OK' | 'WARNING' | 'FAIL';
+    mensaje?: string;
+    bloqueante?: boolean;
+};
+
+/**
+ * Responsable de la generación del DE (D140), configurado en el emisor
+ */
+export type ResponsableGeneracionDto = {
+    /**
+     * D141
+     */
+    tipoDocumento: 'CEDULA_PARAGUAYA' | 'PASAPORTE' | 'CEDULA_EXTRANJERA' | 'CARNET_DE_RESIDENCIA' | 'OTRO';
+    /**
+     * D142, obligatoria y exclusiva de `tipoDocumento = OTRO`
+     */
+    descripcionTipoDocumento?: string;
+    /**
+     * D143
+     */
+    numeroDocumento: string;
+    /**
+     * D144
+     */
+    nombre: string;
+    /**
+     * D145
+     */
+    cargo: string;
+};
+
+export type SubirCertificadoIntegradorForm = {
+    /**
+     * Certificado `.p12`
+     */
+    file: Blob | File;
+    /**
+     * Contraseña del `.p12`
+     */
+    password: string;
+    /**
+     * ID del CSC
+     */
+    idCsc: string;
+    /**
+     * Valor del CSC
+     */
+    csc: string;
+};
+
+export type ApiResponseCertificadoInfoDto = {
+    data?: CertificadoInfoDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type CertificadoInfoDto = {
+    certificadoDigitalId?: number;
+    contribuyenteId?: number;
+    ambiente?: string;
+    estaActivo?: boolean;
+    subjectCn?: string;
+    issuerCn?: string;
+    serialNumber?: string;
+    fechaEmision?: string;
+    fechaExpiracion?: string;
+    expirado?: boolean;
+    diasParaExpirar?: number;
+    idCsc?: string;
+    cscMasked?: string;
+};
+
+export type CreateApiKeyRequest = {
+    nombre: string;
+    /**
+     * Ambiente inmutable de operación
+     */
     ambiente: 'DEV' | 'PROD' | 'SANDBOX';
-    eventos: Array<string>;
-    activo: boolean;
-    fechaCreacion: string;
-    fechaEdicion: string;
-    fechaRotacionSecreto: string;
+    expiraEn?: string;
+};
+
+export type ApiResponseCreateApiKeyResponse = {
+    data?: CreateApiKeyResponse;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type CreateApiKeyResponse = {
+    apiKeyId?: number;
+    nombre?: string;
+    keyPrefix?: string;
+    key?: string;
+    ambiente?: 'DEV' | 'PROD' | 'SANDBOX';
+    prefijoLegacy?: boolean;
+    contribuyenteId?: number;
+    estaActivo?: boolean;
+    expiraEn?: string;
+    fechaCreacion?: string;
+};
+
+export type AutoconfiguracionPortalRequest = {
+    usuario: string;
+    clave: string;
+};
+
+export type Actividad = {
+    codigo?: string;
+    nombre?: string;
+    esPrincipal?: boolean;
+    reconocida?: boolean;
+};
+
+export type ApiResponseAutoconfiguracionPortalDto = {
+    data?: AutoconfiguracionPortalDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type AutoconfiguracionPortalDto = {
+    ruc?: string;
+    dv?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    tipoContribuyente?: string;
+    email?: string;
+    telefono?: string;
+    estado?: string;
+    estadoRuc?: string;
+    domicilio?: Domicilio;
+    actividades?: Array<Actividad>;
+    facturacionElectronica?: FacturacionElectronica;
+    consultadoEn?: string;
+};
+
+export type CodigoNombre = {
+    /**
+     * Código SIFEN (cDepRec / cDisRec / cCiuRec).
+     */
+    codigo?: number;
+    nombre?: string;
+};
+
+export type Domicilio = {
+    departamento?: CodigoNombre;
+    distrito?: CodigoNombre;
+    localidad?: CodigoNombre;
+    barrio?: string;
+    direccion?: string;
+    numeroPuerta?: string;
+    referencias?: string;
+};
+
+export type FacturacionElectronica = {
+    habilitacion?: string;
+    timbrado?: Timbrado;
+};
+
+export type Timbrado = {
+    numero: number;
+    fechaInicioVigencia: string;
 };
 
 /**
@@ -94,9 +826,9 @@ export type AutofacturaElectronicaRequest = Omit<DocumentoElectronicoRequest, 't
     emailEntrega?: string;
 } & {
     descuentoGlobalPorcentaje?: null;
-    tipoCambio?: null;
-    condicionOperacion?: 'CONTADO';
     monedaOperacion?: 'PYG';
+    condicionOperacion?: 'CONTADO';
+    tipoCambio?: null;
 } & unknown & {
     condicionPago: {
         tipo: 'CONTADO';
@@ -433,6 +1165,10 @@ export type DocumentoElectronicoRequest = {
      */
     descuentoGlobalPorcentaje?: number;
     /**
+     * Importe a restar (F013). Cero conserva el total exacto. En la API pública, omitirlo mantiene el ajuste anterior en PYG durante la transición. En PYG se admite el resto de dividir el total de los ítems (F008) por 50; no aplica a notas de remisión.
+     */
+    redondeo?: number;
+    /**
      * Moneda de la operación
      */
     monedaOperacion?: 'AED' | 'AFN' | 'ALL' | 'AMD' | 'ANG' | 'AOA' | 'ARS' | 'AUD' | 'AWG' | 'AZM' | 'BAM' | 'BBD' | 'BYN' | 'BDT' | 'BGN' | 'BHD' | 'BIF' | 'BMD' | 'BND' | 'BOB' | 'BOV' | 'BRL' | 'BSD' | 'BTN' | 'BWP' | 'BYR' | 'BZD' | 'CAD' | 'CDF' | 'CHF' | 'CHE' | 'CHW' | 'CLP' | 'CLF' | 'CNY' | 'COP' | 'COU' | 'CRC' | 'CUP' | 'CUC' | 'CVE' | 'CYP' | 'CZK' | 'DJF' | 'DKK' | 'DOP' | 'DZD' | 'EEK' | 'EGP' | 'ERN' | 'ETB' | 'EUR' | 'FJD' | 'FKP' | 'GBP' | 'GEL' | 'GHS' | 'GHC' | 'GIP' | 'GMD' | 'GNF' | 'GTQ' | 'GYD' | 'HKD' | 'HNL' | 'HRK' | 'HTG' | 'HUF' | 'IDR' | 'ILS' | 'INR' | 'IQD' | 'IRR' | 'ISK' | 'JMD' | 'JOD' | 'JPY' | 'KES' | 'KGS' | 'KHR' | 'KMF' | 'KPW' | 'KRW' | 'KWD' | 'KYD' | 'KZT' | 'LAK' | 'LBP' | 'LKR' | 'LRD' | 'LSL' | 'LTL' | 'LVL' | 'LYD' | 'MAD' | 'MZN' | 'MDL' | 'MGF' | 'MKD' | 'MGA' | 'MMK' | 'MNT' | 'MOP' | 'MRO' | 'MTL' | 'MUR' | 'XUA' | 'MVR' | 'MRU' | 'MWK' | 'MXN' | 'MXV' | 'MYR' | 'MZM' | 'NAD' | 'NGN' | 'NIO' | 'NOK' | 'NPR' | 'NZD' | 'OMR' | 'PAB' | 'PEN' | 'PGK' | 'PHP' | 'PKR' | 'PLN' | 'PYG' | 'QAR' | 'RON' | 'ROL' | 'RUB' | 'RWF' | 'SAR' | 'RSD' | 'SBD' | 'SCR' | 'SDD' | 'SDG' | 'SRD' | 'SEK' | 'SGD' | 'SHP' | 'SIT' | 'SKK' | 'SLL' | 'SOS' | 'SRG' | 'SSP' | 'STD' | 'SVC' | 'SYP' | 'SZL' | 'THB' | 'TJS' | 'TMM' | 'TND' | 'TRY' | 'TMT' | 'TOP' | 'TRL' | 'TTD' | 'TWD' | 'TZS' | 'UAH' | 'UGX' | 'USD' | 'USN' | 'UYU' | 'UYI' | 'UYW' | 'UZS' | 'VEB' | 'VND' | 'VUV' | 'VES' | 'WST' | 'STN' | 'XAF' | 'XAG' | 'XAU' | 'XCD' | 'XDR' | 'XOF' | 'XPD' | 'XPF' | 'XPT' | 'XSU' | 'XBA' | 'XBB' | 'XBC' | 'XTS' | 'XXX' | 'YER' | 'YUM' | 'ZMW' | 'ZWL' | 'ZAR' | 'ZMK' | 'ZWD';
@@ -678,6 +1414,10 @@ export type ItemDto = {
      */
     propIVA?: number;
     /**
+     * Alternativa a `propIVA` con `afectacionTributaria = GRAVADO_PARCIAL`: porcentaje del total del ítem, IVA incluido, que se informa como exento (E737). Sifende deriva `propIVA`
+     */
+    porcentajeExento?: number;
+    /**
      * Descuento en importe sobre el precio unitario del ítem (EA002)
      */
     descuentoParticular?: number;
@@ -764,10 +1504,10 @@ export type ItemDto = {
 };
 
 export type ItemDocumento = {
-    unidadMedida?: 'kWh' | 'AA' | 'BG' | '_4A' | 'AB' | 'BX' | 'CM' | 'CM2' | 'CM3' | 'BK' | 'CPM' | 'Ci' | 'DET' | 'Di' | 'DOC' | 'DPC' | 'BL' | 'GLL' | 'g' | 'GRO' | 'ha' | 'Hs' | 'SET' | 'E4' | 'kg' | 'kg_m2' | 'Km' | 'KT' | 'LT' | 'U_JGO' | 'ME' | 'ml' | 'm' | 'MT' | 'M2' | 'M3' | 'M5' | 'MCU' | 'MG' | 'ML' | 'MIL' | 'MM' | 'MM2' | 'Mi' | 'PK' | 'PAR' | 'BW' | 'FOT' | 'FTK' | 'PCE' | 'pm' | 'JR' | 'PUL' | 'KLT' | 'racion' | 'RM' | 'RO' | 'Se' | 'DR' | 'TN' | 'UNI' | 'UI' | 'GL' | 'Ya';
-    descripcion?: string;
     cantidad?: number;
+    unidadMedida?: 'kWh' | 'AA' | 'BG' | '_4A' | 'AB' | 'BX' | 'CM' | 'CM2' | 'CM3' | 'BK' | 'CPM' | 'Ci' | 'DET' | 'Di' | 'DOC' | 'DPC' | 'BL' | 'GLL' | 'g' | 'GRO' | 'ha' | 'Hs' | 'SET' | 'E4' | 'kg' | 'kg_m2' | 'Km' | 'KT' | 'LT' | 'U_JGO' | 'ME' | 'ml' | 'm' | 'MT' | 'M2' | 'M3' | 'M5' | 'MCU' | 'MG' | 'ML' | 'MIL' | 'MM' | 'MM2' | 'Mi' | 'PK' | 'PAR' | 'BW' | 'FOT' | 'FTK' | 'PCE' | 'pm' | 'JR' | 'PUL' | 'KLT' | 'racion' | 'RM' | 'RO' | 'Se' | 'DR' | 'TN' | 'UNI' | 'UI' | 'GL' | 'Ya';
     codigo?: string;
+    descripcion?: string;
 };
 
 export type ItemRemisionDto = {
@@ -884,8 +1624,8 @@ export type NotaRemisionElectronicaRequest = Omit<DocumentoElectronicoRequest, '
      */
     documentosAsociados?: Array<DocumentoAsociadoRemisionDto>;
 } & {
-    monedaOperacion?: 'PYG';
     items: Array<unknown>;
+    monedaOperacion?: 'PYG';
 } & {
     tipoDocumento: 'NOTA_DE_REMISION_ELECTRONICA';
 };
@@ -1321,6 +2061,10 @@ export type DocumentoElectronicoEmisionResponseDto = {
      */
     tipoDocumento?: string;
     /**
+     * Código numérico de SIFEN: 1=FE, 4=AFE, 5=NCE, 6=NDE, 7=NRE
+     */
+    itiDe?: number;
+    /**
      * Correlativo asignado dentro del punto de expedición
      */
     numeroDocumento?: number;
@@ -1344,7 +2088,7 @@ export type DocumentoElectronicoEmisionResponseDto = {
      * URL absoluta del KuDE en PDF, disponible una vez aprobado el documento
      */
     kudeUrl?: string;
-    itiDe?: number;
+    ITiDe?: number;
 };
 
 /**
@@ -1430,37 +2174,11 @@ export type CrearWebhookIntegracionRequest = {
     eventos: Array<'documento.aprobado' | 'documento.rechazado' | 'documento.cancelado' | 'lote.procesado'>;
 };
 
-export type WebhookSecretResponse = {
-    endpoint: WebhookEndpointDto;
-    /**
-     * Secreto de firma. Sólo se devuelve al crear el webhook y al rotar el secreto.
-     */
-    secreto: string;
-};
-
 export type EnumValueDto = {
     name?: string;
     label?: string;
     val?: number;
     extra?: string;
-};
-
-export type CodigoNombre = {
-    /**
-     * Código SIFEN (cDepRec / cDisRec / cCiuRec).
-     */
-    codigo?: number;
-    nombre?: string;
-};
-
-export type Domicilio = {
-    departamento?: CodigoNombre;
-    distrito?: CodigoNombre;
-    localidad?: CodigoNombre;
-    barrio?: string;
-    direccion?: string;
-    numeroPuerta?: string;
-    referencias?: string;
 };
 
 /**
@@ -1526,6 +2244,195 @@ export type ApiResponsePadron = {
     errors?: Array<string>;
 };
 
+export type ApiResponseListPlanIntegradorPortalDto = {
+    data?: Array<PlanIntegradorPortalDto>;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type PlanIntegradorPortalDto = {
+    planId?: number;
+    versionId?: number;
+    codigo?: string;
+    nombre?: string;
+    documentosIncluidos?: number;
+    precioMensualPyg?: number;
+    permiteAdicionales?: boolean;
+    precioDocumentoAdicionalPyg?: number;
+};
+
+export type ApiResponsePageDtoClientePortalDto = {
+    data?: PageDtoClientePortalDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type PageDtoClientePortalDto = {
+    content?: Array<ClientePortalDto>;
+    page?: number;
+    size?: number;
+    totalElements?: number;
+    totalPages?: number;
+};
+
+export type ApiResponseClientePortalDetalleDto = {
+    data?: ClientePortalDetalleDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ClientePortalDetalleDto = {
+    contribuyenteId?: number;
+    ruc?: string;
+    dv?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    nivel?: 'DIRECTO' | 'RED';
+    estudio?: Estudio;
+    origen?: 'HEREDADA' | 'PORTAL' | 'BACKOFFICE' | 'MIGRACION';
+    fechaAlta?: string;
+    vigenteDesde?: string;
+    estadoAlta?: 'PENDIENTE_TITULAR' | 'ACTIVO';
+    plan?: Plan;
+    estadoPago?: 'AL_DIA' | 'PENDIENTE' | 'SIN_COBROS';
+    pagos?: Array<PagoPeriodo>;
+    enlaceSifende?: string;
+    funciones?: Array<string>;
+};
+
+export type ApiResponseListWebhookEndpointDto = {
+    data?: Array<WebhookEndpointDto>;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ApiResponsePageDtoWebhookDeliveryDto = {
+    data?: PageDtoWebhookDeliveryDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type PageDtoWebhookDeliveryDto = {
+    content?: Array<WebhookDeliveryDto>;
+    page?: number;
+    size?: number;
+    totalElements?: number;
+    totalPages?: number;
+};
+
+export type WebhookDeliveryDto = {
+    id: string;
+    eventId: string;
+    tipoEvento: string;
+    endpointId: number;
+    endpointUrl: string;
+    estado: 'PENDIENTE' | 'ENCOLADA' | 'ENVIANDO' | 'REINTENTANDO' | 'ENTREGADA' | 'FALLIDA' | 'CANCELADA';
+    cantidadIntentos: number;
+    ultimoHttpStatus: number | null;
+    ultimoErrorCodigo: string | null;
+    ultimoErrorMensaje: string | null;
+    fechaCreacion: string;
+    fechaUltimoIntento: string | null;
+    fechaEntrega: string | null;
+    fechaFallo: string | null;
+};
+
+export type ApiResponseListWebhookAttemptDto = {
+    data?: Array<WebhookAttemptDto>;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type WebhookAttemptDto = {
+    id?: number;
+    generation?: number;
+    numeroIntento?: number;
+    estado?: string;
+    fechaInicio?: string;
+    fechaFin?: string;
+    duracionMs?: number;
+    httpStatus?: number;
+    errorCodigo?: string;
+    errorMensaje?: string;
+    respuestaFragmento?: string;
+};
+
+export type ApiResponseTramiteCertificadoDto = {
+    data?: TramiteCertificadoDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type CatalogoCertificadoDto = {
+    prestadores?: Array<PrestadorDto>;
+    requisitos?: {
+        [key: string]: {
+            [key: string]: Array<RequisitoCatalogoDto>;
+        };
+    };
+    marangatuDisponible?: boolean;
+};
+
+export type RequisitoCatalogoDto = {
+    tipo?: string;
+    nombre?: string;
+    ayuda?: string;
+    obligatorio?: boolean;
+    disponibleEnMarangatu?: boolean;
+};
+
+export type TramiteCertificadoDto = {
+    solicitud?: SolicitudCertificadoDto;
+    catalogo?: CatalogoCertificadoDto;
+    tipoSugerido?: 'UNIPERSONAL' | 'SA' | 'SRL' | 'EAS' | 'ASOCIACION' | 'COOPERATIVA' | 'COMISION_VECINAL';
+};
+
+export type ApiResponseListEstablecimientoDto = {
+    data?: Array<EstablecimientoDto>;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ApiResponseConfiguracionFiscalDto = {
+    data?: ConfiguracionFiscalDto;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
+export type ConfiguracionFiscalDto = {
+    contribuyenteId?: number;
+    ambiente?: string;
+    certificado?: CertificadoInfoDto;
+    timbradoProduccion?: TimbradoDto;
+    cscProduccion?: CscDto;
+    preflight?: PreflightProduccionDto;
+};
+
+export type PreflightProduccionDto = {
+    ambienteActual?: string;
+    elegible?: boolean;
+    checks?: Array<PreflightCheckDto>;
+};
+
+export type ApiKeyDto = {
+    apiKeyId?: number;
+    nombre?: string;
+    keyPrefix?: string;
+    ambiente?: 'DEV' | 'PROD' | 'SANDBOX';
+    prefijoLegacy?: boolean;
+    contribuyenteId?: number;
+    estaActivo?: boolean;
+    ultimoUso?: string;
+    expiraEn?: string;
+    fechaCreacion?: string;
+};
+
+export type ApiResponseListApiKeyDto = {
+    data?: Array<ApiKeyDto>;
+    timestamp?: string;
+    errors?: Array<string>;
+};
+
 export type ApiResponseListCiudadDto = {
     data?: Array<CiudadDto>;
     timestamp?: string;
@@ -1568,11 +2475,20 @@ export type DocumentoElectronicoStatusDto = {
     cdc?: string;
     estado?: string;
     ambiente?: string;
+    itiDe?: number;
     numeroDocumento?: number;
     fechaCreacion?: string;
     protocoloAutorizacion?: string;
     mensajeRechazo?: string;
-    itiDe?: number;
+    inutilizacionNumero?: InutilizacionNumeroDto;
+    ITiDe?: number;
+};
+
+export type InutilizacionNumeroDto = {
+    estado?: 'PROGRAMADA' | 'EN_PROCESO' | 'INUTILIZADA' | 'RECHAZADA' | 'SIN_CONFIRMAR';
+    fechaProgramada?: string;
+    eventoSifenId?: number;
+    mensaje?: string;
 };
 
 export type PlanConsumoDto = {
@@ -1647,31 +2563,9 @@ export type PuntoExpedicion = {
     activo: boolean;
 };
 
-export type Timbrado = {
-    numero: number;
-    fechaInicioVigencia: string;
-};
-
 export type Ubicacion = {
     codigo: number;
     descripcion: string;
-};
-
-export type WebhookDeliveryDto = {
-    id: string;
-    eventId: string;
-    tipoEvento: string;
-    endpointId: number;
-    endpointUrl: string;
-    estado: 'PENDIENTE' | 'ENCOLADA' | 'ENVIANDO' | 'REINTENTANDO' | 'ENTREGADA' | 'FALLIDA' | 'CANCELADA';
-    cantidadIntentos: number;
-    ultimoHttpStatus: number | null;
-    ultimoErrorCodigo: string | null;
-    ultimoErrorMensaje: string | null;
-    fechaCreacion: string;
-    fechaUltimoIntento: string | null;
-    fechaEntrega: string | null;
-    fechaFallo: string | null;
 };
 
 export type WebhookEntregaPaginaDto = {
@@ -1683,6 +2577,323 @@ export type WebhookEntregaPaginaDto = {
     size: number;
     totalElements: number;
     totalPages: number;
+};
+
+export type ConsultaCdcResumenDto = {
+    cdc?: string;
+    codigoResultado?: string;
+    mensajeResultado?: string;
+    tipoDocumento?: string;
+    numero?: string;
+    emisorRuc?: string;
+    emisorNombre?: string;
+    fechaEmision?: string;
+    total?: number;
+    moneda?: string;
+    consultadoEn?: string;
+};
+
+export type PageDtoConsultaCdcResumenDto = {
+    content?: Array<ConsultaCdcResumenDto>;
+    page?: number;
+    size?: number;
+    totalElements?: number;
+    totalPages?: number;
+};
+
+export type Adicional = {
+    ciclo?: string;
+    inicioCiclo?: string;
+    finCiclo?: string;
+    vencimientos?: Array<string>;
+    contrato?: string;
+    saldoAnterior?: number;
+};
+
+export type Cabecera = {
+    codigoTipoDocumento?: number;
+    timbrado?: string;
+    inicioVigenciaTimbrado?: string;
+    numero?: string;
+    tipoDocumento?: string;
+    tipoEmision?: string;
+    fechaEmision?: string;
+    fechaFirma?: string;
+    versionXml?: string;
+    serie?: string;
+    informacionEmisor?: string;
+    informacionFisco?: string;
+};
+
+export type ConsultaCdcDto = {
+    cdc?: string;
+    ambiente?: string;
+    fechaProceso?: string;
+    codigoResultado?: string;
+    mensajeResultado?: string;
+    encontrado?: boolean;
+    protocoloAutorizacion?: string;
+    contenidoXml?: string;
+    documento?: DocumentoConsultadoDto;
+    desdeCache?: boolean;
+    consultadoEn?: string;
+};
+
+export type Credito = {
+    condicion?: string;
+    plazo?: string;
+    cantidadCuotas?: number;
+    entregaInicial?: number;
+    cuotas?: Array<Cuota>;
+};
+
+export type Cuota = {
+    monto?: number;
+    moneda?: string;
+    vencimiento?: string;
+};
+
+export type DatosComplementarios = {
+    ordenCompra?: string;
+    ordenVenta?: string;
+    asiento?: string;
+    carga?: string;
+    informacionAdicional?: string;
+};
+
+export type DocumentoAsociado = {
+    tipo?: string;
+    cdc?: string;
+    timbrado?: string;
+    numero?: string;
+    tipoDocumentoImpreso?: string;
+    fechaEmision?: string;
+    constancia?: string;
+    retencion?: string;
+    resolucionCreditoFiscal?: string;
+};
+
+export type DocumentoConsultadoDto = {
+    cabecera?: Cabecera;
+    emisor?: Emisor;
+    receptor?: Receptor;
+    operacion?: Operacion;
+    notaCreditoDebito?: NotaCreditoDebito;
+    remision?: Remision;
+    vendedor?: Vendedor;
+    items?: Array<Item>;
+    totales?: Totales;
+    documentosAsociados?: Array<DocumentoAsociado>;
+    complementarios?: DatosComplementarios;
+    sector?: Sector;
+    eventos?: Array<Evento>;
+    digestValue?: string;
+    hashQr?: string;
+    enlaceQr?: string;
+    kudeDisponible?: boolean;
+};
+
+export type Emisor = {
+    ruc?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    tipoContribuyente?: string;
+    tipoRegimen?: string;
+    actividadesEconomicas?: Array<string>;
+    direccion?: string;
+    ciudad?: string;
+    departamento?: string;
+    telefono?: string;
+    email?: string;
+    sucursal?: string;
+    responsable?: Responsable;
+};
+
+export type Energia = {
+    medidor?: string;
+    categoria?: string;
+    lecturaAnterior?: number;
+    lecturaActual?: number;
+    consumoKwh?: number;
+};
+
+export type Evento = {
+    codigo?: string;
+    tipo?: string;
+    fechaFirma?: string;
+    estado?: string;
+};
+
+export type Item = {
+    codigo?: string;
+    descripcion?: string;
+    cantidad?: number;
+    unidad?: string;
+    precioUnitario?: number;
+    totalBruto?: number;
+    descuento?: number;
+    porcentajeDescuento?: number;
+    anticipo?: number;
+    total?: number;
+    afectacionIva?: string;
+    proporcionGravada?: number;
+    tasaIva?: number;
+    baseGravada?: number;
+    baseExenta?: number;
+    liquidacionIva?: number;
+    informacion?: string;
+    lote?: string;
+    vencimiento?: string;
+    numeroSerie?: string;
+};
+
+export type Local = {
+    direccion?: string;
+    ciudad?: string;
+    departamento?: string;
+    telefono?: string;
+};
+
+export type NotaCreditoDebito = {
+    motivo?: string;
+};
+
+export type Operacion = {
+    tipoTransaccion?: string;
+    tipoImpuesto?: string;
+    tipoOperacion?: string;
+    condicion?: string;
+    moneda?: string;
+    codigoMoneda?: string;
+    tipoCambio?: number;
+    indicadorPresencia?: string;
+    fechaEmisionRemision?: string;
+    condicionAnticipo?: string;
+    obligacionesAfectadas?: Array<string>;
+    pagos?: Array<Pago>;
+    credito?: Credito;
+};
+
+export type Pago = {
+    tipo?: string;
+    monto?: number;
+    moneda?: string;
+    tarjeta?: string;
+    procesadora?: string;
+    numeroCheque?: string;
+    banco?: string;
+};
+
+export type Receptor = {
+    naturaleza?: string;
+    tipoContribuyente?: string;
+    tipoDocumento?: string;
+    documento?: string;
+    razonSocial?: string;
+    nombreFantasia?: string;
+    direccion?: string;
+    ciudad?: string;
+    departamento?: string;
+    telefono?: string;
+    email?: string;
+    pais?: string;
+    codigoCliente?: string;
+};
+
+export type Remision = {
+    motivo?: string;
+    responsable?: string;
+    kilometros?: number;
+    fechaFacturaFutura?: string;
+    costoFlete?: number;
+    transporte?: Transporte;
+};
+
+export type Responsable = {
+    nombre?: string;
+    cargo?: string;
+    documento?: string;
+};
+
+export type Sector = {
+    energia?: Array<Energia>;
+    seguro?: Seguro;
+    supermercado?: Supermercado;
+    adicional?: Adicional;
+};
+
+export type Seguro = {
+    empresa?: string;
+    polizas?: Array<string>;
+};
+
+export type Supermercado = {
+    cajero?: string;
+    efectivo?: number;
+    vuelto?: number;
+    donacion?: number;
+    descripcionDonacion?: string;
+};
+
+export type Totales = {
+    exenta?: number;
+    exonerada?: number;
+    gravada5?: number;
+    gravada10?: number;
+    iva5?: number;
+    iva10?: number;
+    totalIva?: number;
+    descuento?: number;
+    descuentoGlobal?: number;
+    anticipo?: number;
+    redondeo?: number;
+    comision?: number;
+    total?: number;
+    totalGuaranies?: number;
+};
+
+export type Transporte = {
+    tipo?: string;
+    modalidad?: string;
+    responsableFlete?: string;
+    condicionNegociacion?: string;
+    manifiesto?: string;
+    despachoImportacion?: string;
+    inicioTraslado?: string;
+    finTraslado?: string;
+    paisDestino?: string;
+    salida?: Local;
+    entregas?: Array<Local>;
+    vehiculos?: Array<Vehiculo>;
+    transportista?: Transportista;
+};
+
+export type Transportista = {
+    nombre?: string;
+    documento?: string;
+    nacionalidad?: string;
+    chofer?: string;
+    documentoChofer?: string;
+    domicilio?: string;
+    agente?: string;
+};
+
+export type Vehiculo = {
+    tipo?: string;
+    marca?: string;
+    identificacion?: string;
+    matricula?: string;
+};
+
+export type Vendedor = {
+    naturaleza?: string;
+    tipoDocumento?: string;
+    documento?: string;
+    nombre?: string;
+    direccion?: string;
+    ciudad?: string;
+    departamento?: string;
+    lugarTransaccion?: string;
 };
 
 /**
@@ -1728,10 +2939,870 @@ export type ProblemDetail = {
      */
     valorRecibido?: string;
     /**
+     * Motivo estable del rechazo, en los errores que lo distinguen del `type`
+     */
+    codigo?: string;
+    /**
      * Sólo en errores de enumeración: los valores válidos, con su descripción
      */
     valoresAceptados?: Array<unknown>;
 };
+
+export type IntegradorEliminarWebhookData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del webhook
+         */
+        webhookId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks/{webhookId}';
+};
+
+export type IntegradorEliminarWebhookErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorEliminarWebhookError = IntegradorEliminarWebhookErrors[keyof IntegradorEliminarWebhookErrors];
+
+export type IntegradorEliminarWebhookResponses = {
+    /**
+     * Webhook eliminado
+     */
+    204: void;
+};
+
+export type IntegradorEliminarWebhookResponse = IntegradorEliminarWebhookResponses[keyof IntegradorEliminarWebhookResponses];
+
+export type IntegradorConsultarWebhookData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del webhook
+         */
+        webhookId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks/{webhookId}';
+};
+
+export type IntegradorConsultarWebhookErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarWebhookError = IntegradorConsultarWebhookErrors[keyof IntegradorConsultarWebhookErrors];
+
+export type IntegradorConsultarWebhookResponses = {
+    /**
+     * Webhook
+     */
+    200: ApiResponseWebhookEndpointDto;
+};
+
+export type IntegradorConsultarWebhookResponse = IntegradorConsultarWebhookResponses[keyof IntegradorConsultarWebhookResponses];
+
+export type IntegradorActualizarWebhookData = {
+    body: SaveWebhookEndpointRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del webhook
+         */
+        webhookId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks/{webhookId}';
+};
+
+export type IntegradorActualizarWebhookErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorActualizarWebhookError = IntegradorActualizarWebhookErrors[keyof IntegradorActualizarWebhookErrors];
+
+export type IntegradorActualizarWebhookResponses = {
+    /**
+     * Webhook actualizado
+     */
+    200: ApiResponseWebhookEndpointDto;
+};
+
+export type IntegradorActualizarWebhookResponse = IntegradorActualizarWebhookResponses[keyof IntegradorActualizarWebhookResponses];
+
+export type IntegradorConsultarTramiteCertificadoData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado';
+};
+
+export type IntegradorConsultarTramiteCertificadoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarTramiteCertificadoError = IntegradorConsultarTramiteCertificadoErrors[keyof IntegradorConsultarTramiteCertificadoErrors];
+
+export type IntegradorConsultarTramiteCertificadoResponses = {
+    /**
+     * Estado del trámite
+     */
+    200: ApiResponseTramiteCertificadoDto;
+};
+
+export type IntegradorConsultarTramiteCertificadoResponse = IntegradorConsultarTramiteCertificadoResponses[keyof IntegradorConsultarTramiteCertificadoResponses];
+
+export type IntegradorCrearSolicitudCertificadoData = {
+    body: CrearSolicitudRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado';
+};
+
+export type IntegradorCrearSolicitudCertificadoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCrearSolicitudCertificadoError = IntegradorCrearSolicitudCertificadoErrors[keyof IntegradorCrearSolicitudCertificadoErrors];
+
+export type IntegradorCrearSolicitudCertificadoResponses = {
+    /**
+     * Solicitud creada
+     */
+    201: ApiResponseSolicitudCertificadoDto;
+};
+
+export type IntegradorCrearSolicitudCertificadoResponse = IntegradorCrearSolicitudCertificadoResponses[keyof IntegradorCrearSolicitudCertificadoResponses];
+
+export type IntegradorGuardarSolicitudCertificadoData = {
+    body: GuardarSolicitudRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado';
+};
+
+export type IntegradorGuardarSolicitudCertificadoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorGuardarSolicitudCertificadoError = IntegradorGuardarSolicitudCertificadoErrors[keyof IntegradorGuardarSolicitudCertificadoErrors];
+
+export type IntegradorGuardarSolicitudCertificadoResponses = {
+    /**
+     * Solicitud guardada
+     */
+    200: ApiResponseSolicitudCertificadoDto;
+};
+
+export type IntegradorGuardarSolicitudCertificadoResponse = IntegradorGuardarSolicitudCertificadoResponses[keyof IntegradorGuardarSolicitudCertificadoResponses];
+
+export type IntegradorConsultarPlanClienteData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/plan';
+};
+
+export type IntegradorConsultarPlanClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarPlanClienteError = IntegradorConsultarPlanClienteErrors[keyof IntegradorConsultarPlanClienteErrors];
+
+export type IntegradorConsultarPlanClienteResponses = {
+    /**
+     * Plan y pagador del cliente
+     */
+    200: ApiResponsePlanClientePortalDto;
+};
+
+export type IntegradorConsultarPlanClienteResponse = IntegradorConsultarPlanClienteResponses[keyof IntegradorConsultarPlanClienteResponses];
+
+export type IntegradorCambiarPlanClienteData = {
+    body: CambiarPlanClientePortalRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/plan';
+};
+
+export type IntegradorCambiarPlanClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCambiarPlanClienteError = IntegradorCambiarPlanClienteErrors[keyof IntegradorCambiarPlanClienteErrors];
+
+export type IntegradorCambiarPlanClienteResponses = {
+    /**
+     * Plan y pagador después del cambio
+     */
+    200: ApiResponsePlanClientePortalDto;
+};
+
+export type IntegradorCambiarPlanClienteResponse = IntegradorCambiarPlanClienteResponses[keyof IntegradorCambiarPlanClienteResponses];
+
+export type IntegradorConsultarPersonalizacionData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/personalizacion';
+};
+
+export type IntegradorConsultarPersonalizacionErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarPersonalizacionError = IntegradorConsultarPersonalizacionErrors[keyof IntegradorConsultarPersonalizacionErrors];
+
+export type IntegradorConsultarPersonalizacionResponses = {
+    /**
+     * Personalización del cliente
+     */
+    200: ApiResponseContribuyentePersonalizacionDto;
+};
+
+export type IntegradorConsultarPersonalizacionResponse = IntegradorConsultarPersonalizacionResponses[keyof IntegradorConsultarPersonalizacionResponses];
+
+export type IntegradorActualizarPersonalizacionData = {
+    body: UpdateContribuyentePersonalizacionRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/personalizacion';
+};
+
+export type IntegradorActualizarPersonalizacionErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorActualizarPersonalizacionError = IntegradorActualizarPersonalizacionErrors[keyof IntegradorActualizarPersonalizacionErrors];
+
+export type IntegradorActualizarPersonalizacionResponses = {
+    /**
+     * Personalización actualizada
+     */
+    200: ApiResponseContribuyentePersonalizacionDto;
+};
+
+export type IntegradorActualizarPersonalizacionResponse = IntegradorActualizarPersonalizacionResponses[keyof IntegradorActualizarPersonalizacionResponses];
+
+export type IntegradorActualizarCuentaData = {
+    body: UpdatePersonalizacionCuentaRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/personalizacion/cuenta';
+};
+
+export type IntegradorActualizarCuentaErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorActualizarCuentaError = IntegradorActualizarCuentaErrors[keyof IntegradorActualizarCuentaErrors];
+
+export type IntegradorActualizarCuentaResponses = {
+    /**
+     * Personalización actualizada
+     */
+    200: ApiResponseContribuyentePersonalizacionDto;
+};
+
+export type IntegradorActualizarCuentaResponse = IntegradorActualizarCuentaResponses[keyof IntegradorActualizarCuentaResponses];
+
+export type IntegradorCambiarPagadorClienteData = {
+    body: CambiarPagadorClientePortalRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/pagador';
+};
+
+export type IntegradorCambiarPagadorClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCambiarPagadorClienteError = IntegradorCambiarPagadorClienteErrors[keyof IntegradorCambiarPagadorClienteErrors];
+
+export type IntegradorCambiarPagadorClienteResponses = {
+    /**
+     * Plan y pagador después del cambio
+     */
+    200: ApiResponsePlanClientePortalDto;
+};
+
+export type IntegradorCambiarPagadorClienteResponse = IntegradorCambiarPagadorClienteResponses[keyof IntegradorCambiarPagadorClienteResponses];
+
+export type IntegradorActualizarEstablecimientoData = {
+    body: UpdateEstablecimientoRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del establecimiento
+         */
+        establecimientoId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/establecimientos/{establecimientoId}';
+};
+
+export type IntegradorActualizarEstablecimientoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorActualizarEstablecimientoError = IntegradorActualizarEstablecimientoErrors[keyof IntegradorActualizarEstablecimientoErrors];
+
+export type IntegradorActualizarEstablecimientoResponses = {
+    /**
+     * Establecimiento actualizado
+     */
+    200: ApiResponseEstablecimientoDto;
+};
+
+export type IntegradorActualizarEstablecimientoResponse = IntegradorActualizarEstablecimientoResponses[keyof IntegradorActualizarEstablecimientoResponses];
+
+export type IntegradorActualizarPuntoExpedicionData = {
+    body: UpdatePuntoExpedicionRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del establecimiento
+         */
+        establecimientoId: number;
+        /**
+         * ID del punto de expedición
+         */
+        puntoExpedicionId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/establecimientos/{establecimientoId}/puntos-expedicion/{puntoExpedicionId}';
+};
+
+export type IntegradorActualizarPuntoExpedicionErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorActualizarPuntoExpedicionError = IntegradorActualizarPuntoExpedicionErrors[keyof IntegradorActualizarPuntoExpedicionErrors];
+
+export type IntegradorActualizarPuntoExpedicionResponses = {
+    /**
+     * Punto de expedición actualizado
+     */
+    200: ApiResponsePuntoExpedicionDto;
+};
+
+export type IntegradorActualizarPuntoExpedicionResponse = IntegradorActualizarPuntoExpedicionResponses[keyof IntegradorActualizarPuntoExpedicionResponses];
+
+export type IntegradorGuardarTimbradoData = {
+    body: TimbradoProduccionRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/configuracion-fiscal/timbrado';
+};
+
+export type IntegradorGuardarTimbradoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorGuardarTimbradoError = IntegradorGuardarTimbradoErrors[keyof IntegradorGuardarTimbradoErrors];
+
+export type IntegradorGuardarTimbradoResponses = {
+    /**
+     * Timbrado guardado
+     */
+    200: ApiResponseTimbradoDto;
+};
+
+export type IntegradorGuardarTimbradoResponse = IntegradorGuardarTimbradoResponses[keyof IntegradorGuardarTimbradoResponses];
+
+export type IntegradorGuardarCscData = {
+    body: CscProduccionRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/configuracion-fiscal/csc';
+};
+
+export type IntegradorGuardarCscErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorGuardarCscError = IntegradorGuardarCscErrors[keyof IntegradorGuardarCscErrors];
+
+export type IntegradorGuardarCscResponses = {
+    /**
+     * CSC guardado
+     */
+    200: ApiResponseCscDto;
+};
+
+export type IntegradorGuardarCscResponse = IntegradorGuardarCscResponses[keyof IntegradorGuardarCscResponses];
 
 export type EliminarWebhookData = {
     body?: never;
@@ -1856,6 +3927,1193 @@ export type ActualizarWebhookResponses = {
 };
 
 export type ActualizarWebhookResponse = ActualizarWebhookResponses[keyof ActualizarWebhookResponses];
+
+export type IntegradorListarClientesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        q?: string;
+        page?: number;
+        size?: number;
+    };
+    url: '/api/v1/integrador/clientes';
+};
+
+export type IntegradorListarClientesErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarClientesError = IntegradorListarClientesErrors[keyof IntegradorListarClientesErrors];
+
+export type IntegradorListarClientesResponses = {
+    /**
+     * Página de clientes
+     */
+    200: ApiResponsePageDtoClientePortalDto;
+};
+
+export type IntegradorListarClientesResponse = IntegradorListarClientesResponses[keyof IntegradorListarClientesResponses];
+
+export type IntegradorCrearClienteData = {
+    body: AltaClienteIntegradorRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/integrador/clientes';
+};
+
+export type IntegradorCrearClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCrearClienteError = IntegradorCrearClienteErrors[keyof IntegradorCrearClienteErrors];
+
+export type IntegradorCrearClienteResponses = {
+    /**
+     * Cliente creado
+     */
+    201: ApiResponseClienteCreadoPortalDto;
+};
+
+export type IntegradorCrearClienteResponse = IntegradorCrearClienteResponses[keyof IntegradorCrearClienteResponses];
+
+export type IntegradorListarWebhooksData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks';
+};
+
+export type IntegradorListarWebhooksErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarWebhooksError = IntegradorListarWebhooksErrors[keyof IntegradorListarWebhooksErrors];
+
+export type IntegradorListarWebhooksResponses = {
+    /**
+     * Webhooks del cliente
+     */
+    200: ApiResponseListWebhookEndpointDto;
+};
+
+export type IntegradorListarWebhooksResponse = IntegradorListarWebhooksResponses[keyof IntegradorListarWebhooksResponses];
+
+export type IntegradorCrearWebhookData = {
+    body: SaveWebhookEndpointRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks';
+};
+
+export type IntegradorCrearWebhookErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCrearWebhookError = IntegradorCrearWebhookErrors[keyof IntegradorCrearWebhookErrors];
+
+export type IntegradorCrearWebhookResponses = {
+    /**
+     * Webhook creado, con su secreto
+     */
+    201: ApiResponseWebhookSecretResponse;
+};
+
+export type IntegradorCrearWebhookResponse = IntegradorCrearWebhookResponses[keyof IntegradorCrearWebhookResponses];
+
+export type IntegradorRotarSecretoWebhookData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del webhook
+         */
+        webhookId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks/{webhookId}/rotar';
+};
+
+export type IntegradorRotarSecretoWebhookErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorRotarSecretoWebhookError = IntegradorRotarSecretoWebhookErrors[keyof IntegradorRotarSecretoWebhookErrors];
+
+export type IntegradorRotarSecretoWebhookResponses = {
+    /**
+     * Webhook con su secreto nuevo
+     */
+    200: ApiResponseWebhookSecretResponse;
+};
+
+export type IntegradorRotarSecretoWebhookResponse = IntegradorRotarSecretoWebhookResponses[keyof IntegradorRotarSecretoWebhookResponses];
+
+export type IntegradorConsultarInvitacionTitularData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/titular';
+};
+
+export type IntegradorConsultarInvitacionTitularErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarInvitacionTitularError = IntegradorConsultarInvitacionTitularErrors[keyof IntegradorConsultarInvitacionTitularErrors];
+
+export type IntegradorConsultarInvitacionTitularResponses = {
+    /**
+     * Invitación al titular
+     */
+    200: ApiResponseAltaPortalDto;
+};
+
+export type IntegradorConsultarInvitacionTitularResponse = IntegradorConsultarInvitacionTitularResponses[keyof IntegradorConsultarInvitacionTitularResponses];
+
+export type IntegradorInvitarTitularData = {
+    body: InvitarTitularRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/titular';
+};
+
+export type IntegradorInvitarTitularErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorInvitarTitularError = IntegradorInvitarTitularErrors[keyof IntegradorInvitarTitularErrors];
+
+export type IntegradorInvitarTitularResponses = {
+    /**
+     * Invitación enviada
+     */
+    200: ApiResponseAltaPortalDto;
+};
+
+export type IntegradorInvitarTitularResponse = IntegradorInvitarTitularResponses[keyof IntegradorInvitarTitularResponses];
+
+export type IntegradorPedirFirmaFormularioData = {
+    body?: EnvioFirmaRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/firma';
+};
+
+export type IntegradorPedirFirmaFormularioErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorPedirFirmaFormularioError = IntegradorPedirFirmaFormularioErrors[keyof IntegradorPedirFirmaFormularioErrors];
+
+export type IntegradorPedirFirmaFormularioResponses = {
+    /**
+     * Pedido de firma enviado
+     */
+    200: ApiResponseEnvioFirmaDto;
+};
+
+export type IntegradorPedirFirmaFormularioResponse = IntegradorPedirFirmaFormularioResponses[keyof IntegradorPedirFirmaFormularioResponses];
+
+export type IntegradorEnviarSolicitudCertificadoData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/enviar';
+};
+
+export type IntegradorEnviarSolicitudCertificadoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorEnviarSolicitudCertificadoError = IntegradorEnviarSolicitudCertificadoErrors[keyof IntegradorEnviarSolicitudCertificadoErrors];
+
+export type IntegradorEnviarSolicitudCertificadoResponses = {
+    /**
+     * Solicitud enviada
+     */
+    200: ApiResponseSolicitudCertificadoDto;
+};
+
+export type IntegradorEnviarSolicitudCertificadoResponse = IntegradorEnviarSolicitudCertificadoResponses[keyof IntegradorEnviarSolicitudCertificadoResponses];
+
+export type IntegradorAdjuntarDocumentoSolicitudData = {
+    body: AdjuntarDocumentoSolicitudIntegradorForm;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/documentos';
+};
+
+export type IntegradorAdjuntarDocumentoSolicitudErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorAdjuntarDocumentoSolicitudError = IntegradorAdjuntarDocumentoSolicitudErrors[keyof IntegradorAdjuntarDocumentoSolicitudErrors];
+
+export type IntegradorAdjuntarDocumentoSolicitudResponses = {
+    /**
+     * Solicitud con el documento adjunto
+     */
+    200: ApiResponseSolicitudCertificadoDto;
+};
+
+export type IntegradorAdjuntarDocumentoSolicitudResponse = IntegradorAdjuntarDocumentoSolicitudResponses[keyof IntegradorAdjuntarDocumentoSolicitudResponses];
+
+export type IntegradorImportarDocumentosMarangatuData = {
+    body: ImportacionMarangatuRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/documentos/marangatu';
+};
+
+export type IntegradorImportarDocumentosMarangatuErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorImportarDocumentosMarangatuError = IntegradorImportarDocumentosMarangatuErrors[keyof IntegradorImportarDocumentosMarangatuErrors];
+
+export type IntegradorImportarDocumentosMarangatuResponses = {
+    /**
+     * Resultado de la importación
+     */
+    200: ApiResponseImportacionMarangatuDto;
+};
+
+export type IntegradorImportarDocumentosMarangatuResponse = IntegradorImportarDocumentosMarangatuResponses[keyof IntegradorImportarDocumentosMarangatuResponses];
+
+export type IntegradorCancelarSolicitudCertificadoData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/cancelar';
+};
+
+export type IntegradorCancelarSolicitudCertificadoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCancelarSolicitudCertificadoError = IntegradorCancelarSolicitudCertificadoErrors[keyof IntegradorCancelarSolicitudCertificadoErrors];
+
+export type IntegradorCancelarSolicitudCertificadoResponses = {
+    /**
+     * Solicitud cancelada
+     */
+    200: ApiResponseSolicitudCertificadoDto;
+};
+
+export type IntegradorCancelarSolicitudCertificadoResponse = IntegradorCancelarSolicitudCertificadoResponses[keyof IntegradorCancelarSolicitudCertificadoResponses];
+
+export type IntegradorBorrarLogoData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/personalizacion/logo';
+};
+
+export type IntegradorBorrarLogoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorBorrarLogoError = IntegradorBorrarLogoErrors[keyof IntegradorBorrarLogoErrors];
+
+export type IntegradorBorrarLogoResponses = {
+    /**
+     * Personalización sin logo
+     */
+    200: ApiResponseContribuyentePersonalizacionDto;
+};
+
+export type IntegradorBorrarLogoResponse = IntegradorBorrarLogoResponses[keyof IntegradorBorrarLogoResponses];
+
+export type IntegradorSubirLogoData = {
+    body?: {
+        file: Blob | File;
+    };
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/personalizacion/logo';
+};
+
+export type IntegradorSubirLogoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorSubirLogoError = IntegradorSubirLogoErrors[keyof IntegradorSubirLogoErrors];
+
+export type IntegradorSubirLogoResponses = {
+    /**
+     * Personalización con el logo nuevo
+     */
+    200: ApiResponseContribuyentePersonalizacionDto;
+};
+
+export type IntegradorSubirLogoResponse = IntegradorSubirLogoResponses[keyof IntegradorSubirLogoResponses];
+
+export type IntegradorListarEstablecimientosData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/establecimientos';
+};
+
+export type IntegradorListarEstablecimientosErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarEstablecimientosError = IntegradorListarEstablecimientosErrors[keyof IntegradorListarEstablecimientosErrors];
+
+export type IntegradorListarEstablecimientosResponses = {
+    /**
+     * Establecimientos del cliente
+     */
+    200: ApiResponseListEstablecimientoDto;
+};
+
+export type IntegradorListarEstablecimientosResponse = IntegradorListarEstablecimientosResponses[keyof IntegradorListarEstablecimientosResponses];
+
+export type IntegradorCrearEstablecimientoData = {
+    body: CreateEstablecimientoRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/establecimientos';
+};
+
+export type IntegradorCrearEstablecimientoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCrearEstablecimientoError = IntegradorCrearEstablecimientoErrors[keyof IntegradorCrearEstablecimientoErrors];
+
+export type IntegradorCrearEstablecimientoResponses = {
+    /**
+     * Establecimiento creado
+     */
+    201: ApiResponseEstablecimientoDto;
+};
+
+export type IntegradorCrearEstablecimientoResponse = IntegradorCrearEstablecimientoResponses[keyof IntegradorCrearEstablecimientoResponses];
+
+export type IntegradorCrearPuntoExpedicionData = {
+    body: CreatePuntoExpedicionRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del establecimiento
+         */
+        establecimientoId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/establecimientos/{establecimientoId}/puntos-expedicion';
+};
+
+export type IntegradorCrearPuntoExpedicionErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCrearPuntoExpedicionError = IntegradorCrearPuntoExpedicionErrors[keyof IntegradorCrearPuntoExpedicionErrors];
+
+export type IntegradorCrearPuntoExpedicionResponses = {
+    /**
+     * Punto de expedición creado
+     */
+    201: ApiResponsePuntoExpedicionDto;
+};
+
+export type IntegradorCrearPuntoExpedicionResponse = IntegradorCrearPuntoExpedicionResponses[keyof IntegradorCrearPuntoExpedicionResponses];
+
+export type IntegradorPasarAProduccionData = {
+    body: PasoProduccionRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/configuracion-fiscal/pasar-a-produccion';
+};
+
+export type IntegradorPasarAProduccionErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorPasarAProduccionError = IntegradorPasarAProduccionErrors[keyof IntegradorPasarAProduccionErrors];
+
+export type IntegradorPasarAProduccionResponses = {
+    /**
+     * Resultado del paso a producción
+     */
+    200: ApiResponsePasoProduccionResponseDto;
+};
+
+export type IntegradorPasarAProduccionResponse = IntegradorPasarAProduccionResponses[keyof IntegradorPasarAProduccionResponses];
+
+export type IntegradorSubirCertificadoData = {
+    body: SubirCertificadoIntegradorForm;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/configuracion-fiscal/certificado';
+};
+
+export type IntegradorSubirCertificadoErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorSubirCertificadoError = IntegradorSubirCertificadoErrors[keyof IntegradorSubirCertificadoErrors];
+
+export type IntegradorSubirCertificadoResponses = {
+    /**
+     * Datos del certificado cargado
+     */
+    200: ApiResponseCertificadoInfoDto;
+};
+
+export type IntegradorSubirCertificadoResponse = IntegradorSubirCertificadoResponses[keyof IntegradorSubirCertificadoResponses];
+
+export type IntegradorListarApiKeysClienteData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/api-keys';
+};
+
+export type IntegradorListarApiKeysClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarApiKeysClienteError = IntegradorListarApiKeysClienteErrors[keyof IntegradorListarApiKeysClienteErrors];
+
+export type IntegradorListarApiKeysClienteResponses = {
+    /**
+     * API keys del cliente creadas por el integrador
+     */
+    200: ApiResponseListApiKeyDto;
+};
+
+export type IntegradorListarApiKeysClienteResponse = IntegradorListarApiKeysClienteResponses[keyof IntegradorListarApiKeysClienteResponses];
+
+export type IntegradorCrearApiKeyClienteData = {
+    body: CreateApiKeyRequest;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/api-keys';
+};
+
+export type IntegradorCrearApiKeyClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorCrearApiKeyClienteError = IntegradorCrearApiKeyClienteErrors[keyof IntegradorCrearApiKeyClienteErrors];
+
+export type IntegradorCrearApiKeyClienteResponses = {
+    /**
+     * API key creada, con su valor completo
+     */
+    201: ApiResponseCreateApiKeyResponse;
+};
+
+export type IntegradorCrearApiKeyClienteResponse = IntegradorCrearApiKeyClienteResponses[keyof IntegradorCrearApiKeyClienteResponses];
+
+export type IntegradorRotarApiKeyClienteData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID de la API key
+         */
+        apiKeyId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/api-keys/{apiKeyId}/rotar';
+};
+
+export type IntegradorRotarApiKeyClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorRotarApiKeyClienteError = IntegradorRotarApiKeyClienteErrors[keyof IntegradorRotarApiKeyClienteErrors];
+
+export type IntegradorRotarApiKeyClienteResponses = {
+    /**
+     * API key con su valor nuevo
+     */
+    200: ApiResponseCreateApiKeyResponse;
+};
+
+export type IntegradorRotarApiKeyClienteResponse = IntegradorRotarApiKeyClienteResponses[keyof IntegradorRotarApiKeyClienteResponses];
+
+export type IntegradorAutoconfigurarClienteData = {
+    body: AutoconfiguracionPortalRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/integrador/autoconfiguracion';
+};
+
+export type IntegradorAutoconfigurarClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorAutoconfigurarClienteError = IntegradorAutoconfigurarClienteErrors[keyof IntegradorAutoconfigurarClienteErrors];
+
+export type IntegradorAutoconfigurarClienteResponses = {
+    /**
+     * Datos del contribuyente en Marangatu
+     */
+    200: ApiResponseAutoconfiguracionPortalDto;
+};
+
+export type IntegradorAutoconfigurarClienteResponse = IntegradorAutoconfigurarClienteResponses[keyof IntegradorAutoconfigurarClienteResponses];
 
 export type EmitirDocumentoData = {
     body: FacturaElectronicaRequest | NotaCreditoElectronicaRequest | NotaDebitoElectronicaRequest | NotaRemisionElectronicaRequest | AutofacturaElectronicaRequest;
@@ -2271,7 +5529,12 @@ export type ConsultarPadronData = {
          */
         documento: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Consultar la fuente aunque Sifende tenga el dato guardado y vigente. Cuenta para el mismo límite de consultas.
+         */
+        actualizar?: boolean;
+    };
     url: '/api/v1/padron/{documento}';
 };
 
@@ -2314,6 +5577,479 @@ export type ConsultarPadronResponses = {
 };
 
 export type ConsultarPadronResponse = ConsultarPadronResponses[keyof ConsultarPadronResponses];
+
+export type IntegradorListarPlanesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/integrador/planes';
+};
+
+export type IntegradorListarPlanesErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarPlanesError = IntegradorListarPlanesErrors[keyof IntegradorListarPlanesErrors];
+
+export type IntegradorListarPlanesResponses = {
+    /**
+     * Planes del integrador
+     */
+    200: ApiResponseListPlanIntegradorPortalDto;
+};
+
+export type IntegradorListarPlanesResponse = IntegradorListarPlanesResponses[keyof IntegradorListarPlanesResponses];
+
+export type IntegradorConsultarPadronData = {
+    body?: never;
+    path: {
+        /**
+         * RUC sin DV, o número de cédula
+         */
+        documento: string;
+    };
+    query?: never;
+    url: '/api/v1/integrador/padron/{documento}';
+};
+
+export type IntegradorConsultarPadronErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarPadronError = IntegradorConsultarPadronErrors[keyof IntegradorConsultarPadronErrors];
+
+export type IntegradorConsultarPadronResponses = {
+    /**
+     * Datos del padrón
+     */
+    200: ApiResponsePadron;
+};
+
+export type IntegradorConsultarPadronResponse = IntegradorConsultarPadronResponses[keyof IntegradorConsultarPadronResponses];
+
+export type IntegradorConsultarClienteData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}';
+};
+
+export type IntegradorConsultarClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarClienteError = IntegradorConsultarClienteErrors[keyof IntegradorConsultarClienteErrors];
+
+export type IntegradorConsultarClienteResponses = {
+    /**
+     * Detalle del cliente
+     */
+    200: ApiResponseClientePortalDetalleDto;
+};
+
+export type IntegradorConsultarClienteResponse = IntegradorConsultarClienteResponses[keyof IntegradorConsultarClienteResponses];
+
+export type IntegradorListarEntregasWebhookData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: {
+        page?: number;
+        size?: number;
+        webhookId?: number;
+        estado?: 'PENDIENTE' | 'ENCOLADA' | 'ENVIANDO' | 'REINTENTANDO' | 'ENTREGADA' | 'FALLIDA' | 'CANCELADA';
+        tipoEvento?: 'documento.aprobado' | 'documento.rechazado' | 'documento.cancelado' | 'lote.procesado';
+    };
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks/entregas';
+};
+
+export type IntegradorListarEntregasWebhookErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarEntregasWebhookError = IntegradorListarEntregasWebhookErrors[keyof IntegradorListarEntregasWebhookErrors];
+
+export type IntegradorListarEntregasWebhookResponses = {
+    /**
+     * Página de entregas
+     */
+    200: ApiResponsePageDtoWebhookDeliveryDto;
+};
+
+export type IntegradorListarEntregasWebhookResponse = IntegradorListarEntregasWebhookResponses[keyof IntegradorListarEntregasWebhookResponses];
+
+export type IntegradorListarIntentosEntregaData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID de la entrega
+         */
+        entregaId: string;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/webhooks/entregas/{entregaId}/intentos';
+};
+
+export type IntegradorListarIntentosEntregaErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorListarIntentosEntregaError = IntegradorListarIntentosEntregaErrors[keyof IntegradorListarIntentosEntregaErrors];
+
+export type IntegradorListarIntentosEntregaResponses = {
+    /**
+     * Intentos de la entrega
+     */
+    200: ApiResponseListWebhookAttemptDto;
+};
+
+export type IntegradorListarIntentosEntregaResponse = IntegradorListarIntentosEntregaResponses[keyof IntegradorListarIntentosEntregaResponses];
+
+export type IntegradorDescargarFormularioFirmaData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/formulario-f1';
+};
+
+export type IntegradorDescargarFormularioFirmaErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorDescargarFormularioFirmaError = IntegradorDescargarFormularioFirmaErrors[keyof IntegradorDescargarFormularioFirmaErrors];
+
+export type IntegradorDescargarFormularioFirmaResponses = {
+    /**
+     * Formulario F1 en PDF
+     */
+    200: Blob | File;
+};
+
+export type IntegradorDescargarFormularioFirmaResponse = IntegradorDescargarFormularioFirmaResponses[keyof IntegradorDescargarFormularioFirmaResponses];
+
+export type IntegradorQuitarDocumentoSolicitudData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del documento adjunto
+         */
+        documentoId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/documentos/{documentoId}';
+};
+
+export type IntegradorQuitarDocumentoSolicitudErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorQuitarDocumentoSolicitudError = IntegradorQuitarDocumentoSolicitudErrors[keyof IntegradorQuitarDocumentoSolicitudErrors];
+
+export type IntegradorQuitarDocumentoSolicitudResponses = {
+    /**
+     * Solicitud sin el documento
+     */
+    200: ApiResponseSolicitudCertificadoDto;
+};
+
+export type IntegradorQuitarDocumentoSolicitudResponse = IntegradorQuitarDocumentoSolicitudResponses[keyof IntegradorQuitarDocumentoSolicitudResponses];
+
+export type IntegradorDescargarDocumentoSolicitudData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID del documento adjunto
+         */
+        documentoId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/solicitud-certificado/documentos/{documentoId}';
+};
+
+export type IntegradorDescargarDocumentoSolicitudErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorDescargarDocumentoSolicitudError = IntegradorDescargarDocumentoSolicitudErrors[keyof IntegradorDescargarDocumentoSolicitudErrors];
+
+export type IntegradorDescargarDocumentoSolicitudResponses = {
+    /**
+     * Archivo del documento
+     */
+    200: Blob | File;
+};
+
+export type IntegradorDescargarDocumentoSolicitudResponse = IntegradorDescargarDocumentoSolicitudResponses[keyof IntegradorDescargarDocumentoSolicitudResponses];
+
+export type IntegradorConsultarConfiguracionFiscalData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/configuracion-fiscal';
+};
+
+export type IntegradorConsultarConfiguracionFiscalErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorConsultarConfiguracionFiscalError = IntegradorConsultarConfiguracionFiscalErrors[keyof IntegradorConsultarConfiguracionFiscalErrors];
+
+export type IntegradorConsultarConfiguracionFiscalResponses = {
+    /**
+     * Estado de la configuración fiscal
+     */
+    200: ApiResponseConfiguracionFiscalDto;
+};
+
+export type IntegradorConsultarConfiguracionFiscalResponse = IntegradorConsultarConfiguracionFiscalResponses[keyof IntegradorConsultarConfiguracionFiscalResponses];
 
 export type ListarCiudadesData = {
     body?: never;
@@ -2688,6 +6424,59 @@ export type ConsultarEstadoResponses = {
 
 export type ConsultarEstadoResponse = ConsultarEstadoResponses[keyof ConsultarEstadoResponses];
 
+export type ConsultarEstadoPorIdempotenciaData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Clave enviada originalmente en el header `Idempotency-Key`
+         */
+        clave: string;
+    };
+    url: '/api/v1/documento-electronico/por-idempotencia';
+};
+
+export type ConsultarEstadoPorIdempotenciaErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la API key, está revocada o no corresponde al ambiente. El filtro conserva su error JSON.
+     */
+    401: {
+        error: 'Invalid or expired API key';
+    };
+    /**
+     * El documento está conservado, pero fuera del período de acceso del plan actual
+     */
+    403: {
+        type: 'https://api.sifende.com.py/problems/document-archived';
+        title: 'Documento archivado';
+        status: 403;
+        detail: 'El período de acceso incluido en el plan actual ha finalizado.';
+    };
+    /**
+     * El recurso no existe, o le falta al contribuyente una precondición de emisión
+     */
+    404: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type ConsultarEstadoPorIdempotenciaError = ConsultarEstadoPorIdempotenciaErrors[keyof ConsultarEstadoPorIdempotenciaErrors];
+
+export type ConsultarEstadoPorIdempotenciaResponses = {
+    /**
+     * Estado actual del documento
+     */
+    200: DocumentoElectronicoStatusDto;
+};
+
+export type ConsultarEstadoPorIdempotenciaResponse = ConsultarEstadoPorIdempotenciaResponses[keyof ConsultarEstadoPorIdempotenciaResponses];
+
 export type ConsultarPlanConsumoDeprecadoData = {
     body?: never;
     path?: never;
@@ -2922,3 +6711,252 @@ export type ConsultarPlanConsumoResponses = {
 };
 
 export type ConsultarPlanConsumoResponse = ConsultarPlanConsumoResponses[keyof ConsultarPlanConsumoResponses];
+
+export type ListarConsultasCdcData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Página, desde 0.
+         */
+        page?: number;
+        /**
+         * Tamaño de página, hasta 100.
+         */
+        size?: number;
+    };
+    url: '/api/v1/contribuyente/consulta-cdc';
+};
+
+export type ListarConsultasCdcErrors = {
+    /**
+     * Falta la API key, está revocada o no corresponde al ambiente. El filtro conserva su error JSON.
+     */
+    401: {
+        error: 'Invalid or expired API key';
+    };
+    /**
+     * `plan-operation-not-allowed`: el plan no incluye la consulta de CDC en producción.
+     */
+    403: PageDtoConsultaCdcResumenDto;
+    /**
+     * `rate-limit-exceeded`: límite por minuto superado; `Retry-After` indica los segundos a esperar.
+     */
+    429: PageDtoConsultaCdcResumenDto;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type ListarConsultasCdcError = ListarConsultasCdcErrors[keyof ListarConsultasCdcErrors];
+
+export type ListarConsultasCdcResponses = {
+    /**
+     * Página de consultas
+     */
+    200: PageDtoConsultaCdcResumenDto;
+};
+
+export type ListarConsultasCdcResponse = ListarConsultasCdcResponses[keyof ListarConsultasCdcResponses];
+
+export type ConsultarCdcData = {
+    body?: never;
+    path: {
+        /**
+         * CDC de 44 dígitos.
+         */
+        cdc: string;
+    };
+    query?: {
+        /**
+         * Consultar SIFEN aunque el documento ya esté guardado en Sifende.
+         */
+        actualizar?: boolean;
+    };
+    url: '/api/v1/contribuyente/consulta-cdc/{cdc}';
+};
+
+export type ConsultarCdcErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la API key, está revocada o no corresponde al ambiente. El filtro conserva su error JSON.
+     */
+    401: {
+        error: 'Invalid or expired API key';
+    };
+    /**
+     * `plan-operation-not-allowed`: el plan no incluye la consulta de CDC en producción.
+     */
+    403: ConsultaCdcDto;
+    /**
+     * El recurso no existe, o le falta al contribuyente una precondición de emisión
+     */
+    404: ProblemDetail;
+    /**
+     * `rate-limit-exceeded`: límite por minuto superado; `Retry-After` indica los segundos a esperar.
+     */
+    429: ConsultaCdcDto;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+    /**
+     * `sifen-no-disponible`: SIFEN no respondió; reintentá en unos minutos.
+     */
+    502: ConsultaCdcDto;
+};
+
+export type ConsultarCdcError = ConsultarCdcErrors[keyof ConsultarCdcErrors];
+
+export type ConsultarCdcResponses = {
+    /**
+     * Respuesta de SIFEN; con `0420` y `0421` `documento` es nulo.
+     */
+    200: ConsultaCdcDto;
+};
+
+export type ConsultarCdcResponse = ConsultarCdcResponses[keyof ConsultarCdcResponses];
+
+export type DescargarKudeCdcData = {
+    body?: never;
+    path: {
+        cdc: string;
+    };
+    query?: never;
+    url: '/api/v1/contribuyente/consulta-cdc/{cdc}/kude';
+};
+
+export type DescargarKudeCdcErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la API key, está revocada o no corresponde al ambiente. El filtro conserva su error JSON.
+     */
+    401: {
+        error: 'Invalid or expired API key';
+    };
+    /**
+     * `plan-operation-not-allowed`: el plan no incluye la consulta de CDC en producción.
+     */
+    403: string;
+    /**
+     * El recurso no existe, o le falta al contribuyente una precondición de emisión
+     */
+    404: ProblemDetail;
+    /**
+     * `rate-limit-exceeded`: límite por minuto superado; `Retry-After` indica los segundos a esperar.
+     */
+    429: string;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+    /**
+     * KuDE no implementado para este tipo de documento.
+     */
+    501: ProblemDetail;
+};
+
+export type DescargarKudeCdcError = DescargarKudeCdcErrors[keyof DescargarKudeCdcErrors];
+
+export type DescargarKudeCdcResponses = {
+    /**
+     * PDF del KuDE
+     */
+    200: Blob | File;
+};
+
+export type DescargarKudeCdcResponse = DescargarKudeCdcResponses[keyof DescargarKudeCdcResponses];
+
+export type IntegradorRevocarApiKeyClienteData = {
+    body?: never;
+    path: {
+        /**
+         * ID del cliente (`contribuyenteId`). Tiene que estar atribuido al integrador
+         */
+        contribuyenteId: number;
+        /**
+         * ID de la API key
+         */
+        apiKeyId: number;
+    };
+    query?: never;
+    url: '/api/v1/integrador/clientes/{contribuyenteId}/api-keys/{apiKeyId}';
+};
+
+export type IntegradorRevocarApiKeyClienteErrors = {
+    /**
+     * El request no pasó la validación. `errores` trae un mensaje por campo
+     */
+    400: ProblemDetail;
+    /**
+     * Falta la key integradora `ik_`, no existe o está revocada.
+     */
+    401: {
+        error: 'API key integradora inválida o revocada';
+    };
+    /**
+     * El socio dueño de la key no es integrador
+     */
+    403: ProblemDetail;
+    /**
+     * El cliente no existe o no está atribuido al integrador de la key
+     */
+    404: ProblemDetail;
+    /**
+     * El estado del integrador o del cliente no permite la operación. Ver `codigo`
+     */
+    409: ProblemDetail;
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type IntegradorRevocarApiKeyClienteError = IntegradorRevocarApiKeyClienteErrors[keyof IntegradorRevocarApiKeyClienteErrors];
+
+export type IntegradorRevocarApiKeyClienteResponses = {
+    /**
+     * API key revocada
+     */
+    204: void;
+};
+
+export type IntegradorRevocarApiKeyClienteResponse = IntegradorRevocarApiKeyClienteResponses[keyof IntegradorRevocarApiKeyClienteResponses];
+
+export type RevocarApiKeyData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/contribuyente/api-key';
+};
+
+export type RevocarApiKeyErrors = {
+    /**
+     * Falta la API key, está revocada o no corresponde al ambiente. El filtro conserva su error JSON.
+     */
+    401: {
+        error: 'Invalid or expired API key';
+    };
+    /**
+     * Error inesperado. En métodos que modifican estado el resultado queda indeterminado: consultá el estado antes de reintentar, porque un reintento a ciegas puede duplicar el documento
+     */
+    500: ProblemDetail;
+};
+
+export type RevocarApiKeyError = RevocarApiKeyErrors[keyof RevocarApiKeyErrors];
+
+export type RevocarApiKeyResponses = {
+    /**
+     * API key revocada
+     */
+    204: void;
+};
+
+export type RevocarApiKeyResponse = RevocarApiKeyResponses[keyof RevocarApiKeyResponses];

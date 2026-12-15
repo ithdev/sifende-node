@@ -186,6 +186,20 @@ describe('consultas', () => {
     expect(llamadas[0]?.url.pathname).toBe('/api/v1/documento-electronico/status/0180%2Fx');
   });
 
+  it('consulta el estado de una emisión por clave de idempotencia', async () => {
+    const { fetch, llamadas } = falsoFetch(
+      json({ cdc: '01800123451001001000000122026042710000000006', estado: 'APROBADO', itiDe: 1 }),
+    );
+    const sifende = new Sifende({ apiKey: 'sk_test_abc', fetch });
+
+    const estado = await sifende.documentos.consultarPorIdempotencia('pedido/1001?x=1');
+
+    expect(estado.cdc).toBe('01800123451001001000000122026042710000000006');
+    expect(estado.itiDe).toBe(1);
+    expect(llamadas[0]?.url.pathname).toBe('/api/v1/documento-electronico/por-idempotencia');
+    expect(llamadas[0]?.url.searchParams.get('clave')).toBe('pedido/1001?x=1');
+  });
+
   it('devuelve el contenido de data en el padrón', async () => {
     const { fetch } = falsoFetch(json({ data: { nombreRazonSocial: 'ACME S.A.' }, timestamp: 'x', errors: [] }));
     const sifende = new Sifende({ apiKey: 'sk_test_abc', fetch });

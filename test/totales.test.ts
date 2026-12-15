@@ -109,4 +109,68 @@ describe('calcularTotales', () => {
       }),
     ).toThrow(TypeError);
   });
+
+  it('respeta redondeo explícito en 0 o en el resto módulo 50 en PYG', () => {
+    const exacto = calcularTotales({
+      redondeo: 0,
+      items: [{ precioUnitario: 107437, cantidad: 1, afectacionTributaria: 'GRAVADO', tasaIVA: 10 }],
+    });
+    expect(exacto).toEqual({ totalOperacion: 107437, redondeo: 0, totalGeneral: 107437, totalGuaranies: 0 });
+
+    const ajustado = calcularTotales({
+      redondeo: 37,
+      items: [{ precioUnitario: 107437, cantidad: 1, afectacionTributaria: 'GRAVADO', tasaIVA: 10 }],
+    });
+    expect(ajustado).toEqual({ totalOperacion: 107437, redondeo: 37, totalGeneral: 107400, totalGuaranies: 0 });
+  });
+
+  it('rechaza un redondeo explícito que no coincide con el resto o fuera de PYG', () => {
+    expect(() =>
+      calcularTotales({
+        redondeo: 20,
+        items: [{ precioUnitario: 107437, cantidad: 1, afectacionTributaria: 'GRAVADO', tasaIVA: 10 }],
+      }),
+    ).toThrow(RangeError);
+
+    expect(() =>
+      calcularTotales({
+        monedaOperacion: 'USD',
+        tipoCambio: 7300,
+        redondeo: 10,
+        items: [{ precioUnitario: 10, cantidad: 1, afectacionTributaria: 'GRAVADO', tasaIVA: 10 }],
+      }),
+    ).toThrow(RangeError);
+  });
+
+  it('calcula gravado parcial a partir de porcentajeExento', () => {
+    const totales = calcularTotales({
+      redondeo: 0,
+      items: [
+        {
+          precioUnitario: 100000,
+          cantidad: 1,
+          afectacionTributaria: 'GRAVADO_PARCIAL',
+          tasaIVA: 10,
+          porcentajeExento: 70,
+        },
+      ],
+    });
+    expect(totales.totalOperacion).toBe(100000);
+    expect(totales.totalGeneral).toBe(100000);
+
+    expect(() =>
+      calcularTotales({
+        items: [
+          {
+            precioUnitario: 100000,
+            cantidad: 1,
+            afectacionTributaria: 'GRAVADO_PARCIAL',
+            tasaIVA: 10,
+            propIVA: 30,
+            porcentajeExento: 70,
+          },
+        ],
+      }),
+    ).toThrow(TypeError);
+  });
 });

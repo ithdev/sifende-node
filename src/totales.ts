@@ -8,6 +8,7 @@ export interface ItemParaTotales {
   afectacionTributaria: string;
   tasaIVA?: number | null | undefined;
   propIVA?: Monto | null | undefined;
+  porcentajeExento?: Monto | null | undefined;
   tipoCambio?: Monto | null | undefined;
   descuentoParticular?: Monto | null | undefined;
   descuentoParticularPorcentaje?: Monto | null | undefined;
@@ -20,6 +21,8 @@ export interface DocumentoParaTotales {
   descuentoGlobalPorcentaje?: Monto | null | undefined;
   anticipoGlobalPorcentaje?: Monto | null | undefined;
   comision?: Monto | null | undefined;
+  /** Redondeo explícito en PYG (0 o el resto módulo 50 del total). Si se omite, aplica el resto módulo 50. */
+  redondeo?: Monto | null | undefined;
   items: readonly ItemParaTotales[];
 }
 
@@ -36,9 +39,11 @@ export interface Totales {
 
 const CIEN = Decimal.de(100);
 const CINCUENTA = Decimal.de(50);
+const CUARENTA_Y_NUEVE = Decimal.de(49);
 const DIEZ_MIL = Decimal.de(10000);
-// Igual que FiscalTotalCalculator.GLOBAL_DISCOUNT_FOREIGN_SCALE.
+// Igual que FiscalTotalCalculator.GLOBAL_DISCOUNT_FOREIGN_SCALE y PROPORTION_SCALE.
 const ESCALA_DESCUENTO_EXTRANJERA = 8;
+const ESCALA_PROPORCION = 8;
 
 /**
  * Calcula los totales con las mismas reglas que Sifende valida al emitir, para que `montoPago` coincida con el total
@@ -88,7 +93,7 @@ export function calcularTotales(documento: DocumentoParaTotales): Totales {
     }
   }
 
-  const redondeo = esGuarani ? totalOperacion.resto(CINCUENTA) : Decimal.CERO;
+  const redondeo = resolverRedondeo(esGuarani, totalOperacion, documento.redondeo);
   const comision = opcional(documento.comision)?.conEscala(escala) ?? Decimal.CERO;
   const totalGeneral = totalOperacion.restar(redondeo).sumar(comision);
   const totalGuaranies = esGuarani
@@ -122,10 +127,11 @@ function aportaAlTotal(item: ItemParaTotales): boolean {
 function aporteAlTotal(item: ItemParaTotales, totalItem: Decimal, escala: number): Decimal {
   switch (item.afectacionTributaria) {
     case 'GRAVADO_PARCIAL': {
-      if (item.propIVA == null || !tasaValida(item.tasaIVA)) return totalItem;
+      if (!tasaValida(item.tasaIVA)) return totalItem;
+      const proporcion = proporcionGravada(item, item.tasaIVA);
+      if (proporcion === undefined) return totalItem;
       // NT013: el gravado parcial aporta base gravada + liquidación + base exenta, cada una redondeada.
       const tasa = Decimal.de(item.tasaIVA);
-      const proporcion = Decimal.de(item.propIVA);
       const denominador = DIEZ_MIL.sumar(tasa.multiplicar(proporcion));
       const base = CIEN.multiplicar(totalItem).multiplicar(proporcion).dividir(denominador, escala);
       const liquidacion = base.multiplicar(tasa).dividir(CIEN, escala);
@@ -135,6 +141,41 @@ function aporteAlTotal(item: ItemParaTotales, totalItem: Decimal, escala: number
     default:
       return totalItem;
   }
+}
+
+function proporcionGravada(item: ItemParaTotales, tasaIVA: 5 | 10): Decimal | undefined {
+  if (item.propIVA != null && item.porcentajeExento != null) {
+    throw new TypeError('Informe propIVA o porcentajeExento, no ambos');
+  }
+  if (item.porcentajeExento != null) {
+    const exento = Decimal.de(item.porcentajeExento);
+    const tasa = Decimal.de(tasaIVA);
+    return DIEZ_MIL.multiplicar(CIEN.restar(exento)).dividir(
+      DIEZ_MIL.sumar(tasa.multiplicar(exento)),
+      ESCALA_PROPORCION,
+    );
+  }
+  return item.propIVA == null ? undefined : Decimal.de(item.propIVA);
+}
+
+function resolverRedondeo(esGuarani: boolean, totalOperacion: Decimal, declarado: Monto | null | undefined): Decimal {
+  if (declarado == null) {
+    return esGuarani ? totalOperacion.resto(CINCUENTA) : Decimal.CERO;
+  }
+  const redondeo = Decimal.de(declarado);
+  if (redondeo.esCero()) return Decimal.CERO;
+  const esEntero = redondeo.conEscala(0).comparar(redondeo) === 0;
+  if (!esEntero || redondeo.comparar(Decimal.CERO) < 0 || redondeo.comparar(CUARENTA_Y_NUEVE) > 0) {
+    throw new RangeError('El redondeo debe ser un importe entero entre 0 y 49 guaraníes');
+  }
+  if (!esGuarani) {
+    throw new RangeError('El redondeo sólo se admite en operaciones en PYG');
+  }
+  const esperado = totalOperacion.resto(CINCUENTA).abs();
+  if (redondeo.comparar(esperado) !== 0) {
+    throw new RangeError('El redondeo debe ser cero o el resto de dividir el total de la operación por 50');
+  }
+  return redondeo.conEscala(0);
 }
 
 function porcentajeSobrePrecio(esGuarani: boolean, precio: Decimal, porcentaje: Decimal): Decimal {
